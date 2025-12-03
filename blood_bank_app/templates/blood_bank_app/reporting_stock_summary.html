@@ -1,0 +1,45 @@
+{% load custom_filters %} 
+
+<h2>📈 Stock & Expiration Report</h2>
+
+<h3>Total Available Stock by Blood Group</h3>
+<table>
+    <thead>
+        <tr><th>Blood Group</th><th>Units Available</th></tr>
+    </thead>
+    <tbody>
+        {% for stock in total_stock %}
+        <tr>
+            <td>{{ stock.blood_group|get_item:group_choices }}</td>
+            <td>**{{ stock.count }}**</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No available stock.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h3>🚨 Units Expiring Within Next {{ days_warning }} Days ({{ expiring_soon|length }} Units)</h3>
+{% if expiring_soon %}
+    <table>
+        <thead>
+            <tr><th>Unit ID</th><th>Blood Group</th><th>Expiry Date</th></tr>
+        </thead>
+        <tbody>
+            {% for unit in expiring_soon %}
+            <tr>
+                <td>{{ unit.unit_id }}</td>
+                <td>{{ unit.blood_group|get_item:group_choices }}</td>
+                <td style="color: red; font-weight: bold;">{{ unit.expiry_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p style="color: green;">No units are currently set to expire in the next {{ days_warning }} days.</p>
+{% endif %}
+
+<p>Total historical expired units: **{{ expired_count }}**</p>
+<p><a href="{% url 'home' %}">Back to Dashboard</a></p>

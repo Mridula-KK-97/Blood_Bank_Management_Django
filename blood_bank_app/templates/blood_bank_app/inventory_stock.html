@@ -1,0 +1,48 @@
+{% load custom_filters %}  <h2>🩸 Current Blood Stock Summary</h2>
+
+{% if stock_summary %}
+    <ul>
+        {% for stock in stock_summary %}
+        <li>
+            **{{ group_map|get_item:stock.blood_group }}**: **{{ stock.count }} units** available
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No available units in stock.</p>
+{% endif %}
+
+<hr>
+
+<h3>Detailed Available Units</h3>
+<p><a href="{% url 'unit_create' %}">**+ Log a New Blood Unit**</a></p>
+
+<hr>
+
+<td>
+    {% if unit.status == 'Available' %}
+        <a href="{% url 'unit_issue' unit.unit_id %}">**Issue Unit**</a>
+    {% else %}
+        {{ unit.status }}
+    {% endif %}
+</td>
+<table>
+    <thead>
+        <tr>
+            <th>Unit ID</th>
+            <th>Blood Group</th>
+            <th>Collection Date</th>
+            <th>**Expires On**</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for unit in available_units %}
+        <tr {% if unit.is_expired %}style="background-color: #fdd;"{% endif %}>
+            <td>{{ unit.unit_id }}</td>
+            <td>{{ unit.get_blood_group_display }}</td>
+            <td>{{ unit.collection_date }}</td>
+            <td>**{{ unit.expiry_date }}**</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

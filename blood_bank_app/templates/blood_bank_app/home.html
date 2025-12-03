@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🩸 Blood Bank Management System - Home</title>
+    
+    <style>
+        /* General Reset and Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* 1. Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #a30000; /* Dark Red - Primary Blood Color */
+            padding: 15px 40px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            border-radius: 5px;
+        }
+        .navbar .nav-links a:hover {
+            background-color: #c93333; /* Lighter Red on hover */
+        }
+        .navbar .nav-links .cta a {
+            background-color: #ffffff;
+            color: #a30000;
+            font-weight: bold;
+            border: 2px solid #ffffff;
+        }
+        .navbar .nav-links .cta a:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            background: url('https://picsum.photos/1600/600?grayscale') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        /* Overlay for better text readability */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); /* Dark semi-transparent overlay */
+        }
+        .hero-content {
+            position: relative; /* Keep content above the overlay */
+            z-index: 10;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        .hero-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #ffcc00; /* Bright Yellow/Gold */
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .hero-button:hover {
+            background-color: #ffdd44;
+            transform: scale(1.05);
+        }
+
+        /* 3. Key Feature Cards */
+        .features-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            gap: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        .feature-card {
+            flex-basis: 30%;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            background-color: #fff;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+        .feature-card h3 {
+            color: #a30000;
+        }
+        .feature-icon {
+            font-size: 40px;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+
+        /* 4. Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">🩸 BBMS</a>
+        <nav>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'inventory_stock' %}">Stock / Availability</a></li>
+        <li><a href="{% url 'donor_register' %}">Become a Donor</a></li>
+        <li><a href="{% url 'request_submit' %}">Request Blood</a></li>
+        
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'report_stock_summary' %}">Stock Report</a></li>
+            <li><a href="{% url 'report_donation_stats' %}">Donation Stats</a></li>
+        {% endif %}
+
+        <li class="cta">
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" style="background: none; border: none; color: inherit; padding: 0; cursor: pointer;">
+                Log Out ({{ user.username }})
+            </button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Staff Login</a>
+    {% endif %}
+</li>
+    </ul>
+</nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Save a Life Today. Donate Blood.</h1>
+            <p>Your simple act of kindness ensures our community has the supply it needs.</p>
+            <a href="{% url 'donor_register' %}" class="hero-button">Find Out If You Are Eligible</a>
+        </div>
+    </section>
+
+    <section class="features-container">
+        <div class="feature-card">
+            <div class="feature-icon">👤</div> 
+            <h3>Donor Management</h3>
+            <p>Quick and easy registration. Track your donation history and eligibility status instantly.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Real-Time Stock</h3>
+            <p>Check the live inventory levels for all blood groups before submitting a request.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Online Requests</h3>
+            <p>Hospitals can submit urgent requests directly through the system for faster processing.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Blood Bank Management System. Built with Django.</p>
+        <p>Support Hotline: (012) 345-6789</p>
+    </footer>
+
+</body>
+</html>

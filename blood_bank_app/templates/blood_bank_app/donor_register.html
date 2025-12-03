@@ -1,0 +1,7 @@
+<h2>Register New Donor</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Register Donor</button>
+</form>
+<p><a href="{% url 'donor_list' %}">View Donors</a></p>

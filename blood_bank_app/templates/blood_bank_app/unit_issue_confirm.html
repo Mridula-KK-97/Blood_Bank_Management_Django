@@ -1,0 +1,11 @@
+<h2>Confirm Issuance</h2>
+
+<p>You are about to mark Unit ID: **{{ unit.unit_id }}** ({{ unit.get_blood_group_display }}) as **Issued**.</p>
+<p>Collection Date: {{ unit.collection_date }} | Expiry Date: {{ unit.expiry_date }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <p>Please confirm this unit is being released for a recipient.</p>
+    <button type="submit" style="background-color: #a30000; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Confirm & Issue Unit</button>
+    <a href="{% url 'inventory_stock' %}" style="margin-left: 20px;">Cancel</a>
+</form>

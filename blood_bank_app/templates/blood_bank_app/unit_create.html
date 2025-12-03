@@ -1,0 +1,8 @@
+<h2>➕ Log New Blood Unit</h2>
+<p>Ensure the donor selected below is eligible for donation today.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Blood Unit</button>
+</form>
+<p><a href="{% url 'inventory_stock' %}">Back to Stock View</a></p>

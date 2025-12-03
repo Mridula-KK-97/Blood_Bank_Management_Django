@@ -1,0 +1,28 @@
+<h2>Registered Donors</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Last Donation</th>
+            <th>Eligible</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for donor in donors %}
+        <tr>
+            <td>{{ donor.name }}</td>
+            <td>{{ donor.get_blood_group_display }}</td>
+            <td>{{ donor.last_donation_date }}</td>
+            <td>
+                {% if donor.is_eligible %}
+                    ✅ Yes
+                {% else %}
+                    ❌ No
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p><a href="{% url 'donor_register' %}">Register New Donor</a></p>

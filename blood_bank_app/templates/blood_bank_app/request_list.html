@@ -1,0 +1,73 @@
+{% load custom_filters %} 
+
+<style>
+    /* Simple styling for readability, assume this is within a base layout */
+    h2 { color: #a30000; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    .status-Pending { color: orange; font-weight: bold; }
+    .status-Approved { color: blue; font-weight: bold; }
+    .status-Fulfilled { color: green; font-weight: bold; }
+    .status-Rejected { color: gray; }
+    a { color: #007bff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+</style>
+
+<h2>🚨 Blood Request Management</h2>
+
+{% if requests %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Request Date</th>
+                <th>Group</th>
+                <th>Units Req.</th>
+                <th>Urgency</th>
+                <th>Hospital</th>
+                <th>Current Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req.id }}</td>
+                <td>{{ req.request_date|date:"M d, H:i" }}</td>
+                
+                <td>{{ req.request_group|get_item:group_choices }}</td> 
+                
+                <td>{{ req.quantity_units }}</td>
+                <td>{{ req.urgency }}</td>
+                <td>{{ req.hospital_name }}</td>
+                
+                <td style="font-weight: bold; 
+                           color: {% if stock_map|get_item:req.request_group|default:0 < req.quantity_units %}red{% else %}green{% endif %};">
+                    {{ stock_map|get_item:req.request_group|default:0 }} Units
+                </td>
+                
+                <td class="status-{{ req.status }}">
+                    {{ req.get_status_display }}
+                </td>
+                
+                <td>
+                    {% if req.status == 'Pending' %}
+                        <a href="{% url 'request_manage' req.id 'Approved' %}">Approve</a> |
+                        <a href="{% url 'request_manage' req.id 'Rejected' %}">Reject</a>
+                    {% elif req.status == 'Approved' %}
+                        <a href="{% url 'request_manage' req.id 'Fulfilled' %}">Mark Fulfilled</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No pending blood requests at this time. All clear!</p>
+{% endif %}
+
+<p style="margin-top: 20px;"><a href="{% url 'home' %}">Return to Dashboard</a></p>

@@ -1,0 +1,43 @@
+{% load custom_filters %} 
+
+<h2>👤 Donation Statistics Report</h2>
+
+<p>Total Registered Donors: **{{ total_donors }}**</p>
+
+<hr>
+
+<h3>Monthly Donation Volume</h3>
+<table>
+    <thead>
+        <tr><th>Month</th><th>Total Donations</th></tr>
+    </thead>
+    <tbody>
+        {% for stat in monthly_donations %}
+        <tr>
+            <td>{{ stat.month_display }}</td>
+            <td>**{{ stat.total_donations }}**</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No successful donations recorded.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h3>Donation Distribution by Blood Group</h3>
+<table>
+    <thead>
+        <tr><th>Blood Group</th><th>Count</th></tr>
+    </thead>
+    <tbody>
+        {% for dist in group_distribution %}
+        <tr>
+            <td>{{ dist.blood_group|get_item:group_choices }}</td>
+            <td>**{{ dist.count }}**</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p><a href="{% url 'home' %}">Back to Dashboard</a></p>

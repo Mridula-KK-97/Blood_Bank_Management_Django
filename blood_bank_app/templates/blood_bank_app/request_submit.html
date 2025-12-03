@@ -1,0 +1,8 @@
+<h2>🏥 Submit Blood Request</h2>
+<p>Please fill out the details below. Our staff will review your urgent request shortly.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Request</button>
+</form>
+<p><a href="{% url 'home' %}">Back to Home</a></p>
